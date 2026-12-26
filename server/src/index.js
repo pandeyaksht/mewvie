@@ -7,14 +7,16 @@ const registerSocketHandlers = require('./socketHandlers')
 
 const app = express()
 
-app.use(cors({ origin: true }))
+const allowedOrigin = process.env.CLIENT_URL || true
+
+app.use(cors({ origin: allowedOrigin }))
 app.use(express.json())
 
 const server = http.createServer(app)
 
 const io = new Server(server, {
   cors: {
-    origin: true,
+    origin: allowedOrigin,
     methods: ['GET', 'POST']
   }
 })
@@ -25,7 +27,7 @@ app.get('/', (req, res) => {
 
 registerSocketHandlers(io)
 
-const PORT = 3001
+const PORT = process.env.PORT || 3001
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`Watch Party server running on port ${PORT}`)
