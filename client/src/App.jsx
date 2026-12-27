@@ -193,6 +193,62 @@ const LANDING_FEATURES = [
   }
 ]
 
+const HOW_IT_WORKS_STEPS = [
+  {
+    step: '01',
+    title: 'Create a private room',
+    description:
+      'Enter your name, pick the features you want (video chat, text, reactions, or scribble), and generate a 6-character room code.',
+    icon: (
+      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="3" />
+        <path d="M12 9v6M9 12h6" />
+      </svg>
+    )
+  },
+  {
+    step: '02',
+    title: 'Choose any video file',
+    description:
+      'Select a movie straight from your computer. Playback stays in sync automatically whenever the host plays, pauses, or seeks.',
+    icon: (
+      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M10 9l5 3-5 3V9Z" fill="currentColor" stroke="none" />
+      </svg>
+    )
+  },
+  {
+    step: '03',
+    title: 'Share the code & hang out',
+    description:
+      'Invite up to 10 friends with your room code to watch together with live chat, camera, voice, emoji reactions, and optional doodles.',
+    icon: (
+      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="3.5" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a3.5 3.5 0 0 1 0 6.75" />
+      </svg>
+    )
+  }
+]
+
+const ABOUT_HIGHLIGHTS = [
+  {
+    title: 'No sign-ups required',
+    description: 'Just pick a display name and jump straight into a movie night in seconds.'
+  },
+  {
+    title: 'Host stays in control',
+    description: 'Turn video, chat, reactions, or scribble on or off for the whole room or per guest.'
+  },
+  {
+    title: 'Direct peer-to-peer streaming',
+    description: 'Your movie streams directly from the host to your friends without uploading files to a server.'
+  }
+]
+
 function MewvieLanding({
   name,
   onNameChange,
@@ -206,8 +262,14 @@ function MewvieLanding({
   isDark,
   onToggleTheme
 }) {
+  const scrollToSection = id => event => {
+    event.preventDefault()
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   return (
     <div
+      id="top"
       className={`min-h-screen w-full transition-colors duration-300 flex flex-col ${
         isDark ? 'bg-[#121212] text-[#f3eee8]' : 'bg-[#faf6f1] text-[#1e1a16]'
       }`}
@@ -222,16 +284,28 @@ function MewvieLanding({
         }}
       />
 
-      {/* Header / Navbar */}
-      <header className="w-full max-w-6xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
-        <a href="/" className="flex items-center gap-2.5 shrink-0">
-          <OriginalMewvieCat className="w-8 h-8" />
-          <span className="font-bold text-lg tracking-tight text-[#d4a373]">
-            Mewvie
-          </span>
-        </a>
-
+      {/* Minimal Header (no duplicate logo) */}
+      <header className="w-full max-w-6xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-end gap-4">
         <nav className="flex items-center gap-4 sm:gap-6 whitespace-nowrap">
+          <a
+            href="#how-it-works"
+            onClick={scrollToSection('how-it-works')}
+            className={`text-xs sm:text-sm font-medium transition ${
+              isDark ? 'text-[#b8afa6] hover:text-[#e5b887]' : 'text-[#63594f] hover:text-[#a97d50]'
+            }`}
+          >
+            How it works
+          </a>
+          <a
+            href="#about"
+            onClick={scrollToSection('about')}
+            className={`text-xs sm:text-sm font-medium transition ${
+              isDark ? 'text-[#b8afa6] hover:text-[#e5b887]' : 'text-[#63594f] hover:text-[#a97d50]'
+            }`}
+          >
+            About
+          </a>
+
           <button
             type="button"
             onClick={onToggleTheme}
@@ -245,57 +319,73 @@ function MewvieLanding({
             <span>{isDark ? '☀' : '🌙'}</span>
             <span>{isDark ? 'Light' : 'Dark'}</span>
           </button>
-
-          <a
-            href="#how-it-works"
-            className={`hidden sm:inline text-sm transition ${
-              isDark ? 'text-[#b8afa6] hover:text-[#e5b887]' : 'text-[#63594f] hover:text-[#b5814c]'
-            }`}
-          >
-            How it works
-          </a>
-          <a
-            href="#about"
-            className={`hidden sm:inline text-sm transition ${
-              isDark ? 'text-[#b8afa6] hover:text-[#e5b887]' : 'text-[#63594f] hover:text-[#b5814c]'
-            }`}
-          >
-            About
-          </a>
         </nav>
       </header>
 
-      {/* Main Content */}
-      <main className="flex-1 w-full max-w-6xl mx-auto px-5 sm:px-8 py-6 lg:py-12 flex items-center">
-        <div className="w-full max-w-md mx-auto lg:max-w-none grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          {/* Left Column: Brand & Hero */}
-          <section className="flex flex-col items-center text-center lg:items-start lg:text-left">
-            <OriginalMewvieCat className="w-20 h-20 lg:w-26 lg:h-26 drop-shadow-[0_0_18px_rgba(239,184,160,0.22)]" />
+      {/* Main Hero */}
+      <main className="w-full max-w-6xl mx-auto px-5 sm:px-8 pt-4 pb-12 lg:py-14">
+        <div className="w-full max-w-md mx-auto lg:max-w-none grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+          {/* Left Column: Centered Single Logo & Hero Copy */}
+          <section className="flex flex-col items-center text-center">
+            <OriginalMewvieCat className="w-24 h-24 lg:w-28 lg:h-28 drop-shadow-[0_0_24px_rgba(239,184,160,0.28)]" />
 
-            <h1 className="mt-2 text-4xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#d4a373]">
+            <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight text-[#d4a373]">
               Mewvie
             </h1>
-            <p className="mt-1 text-[10px] sm:text-xs font-bold tracking-[0.22em] uppercase text-[#e5b887]">
+            <p
+              className={`mt-1.5 text-[10px] sm:text-xs font-bold tracking-[0.22em] uppercase ${
+                isDark ? 'text-[#e5b887]' : 'text-[#a97d50]'
+              }`}
+            >
               YOUR LITTLE MOVIE UNIVERSE
             </p>
 
-            <h2 className="mt-5 lg:mt-6 text-2xl sm:text-3xl lg:text-4xl font-semibold leading-tight">
+            <h2 className="mt-6 text-2xl sm:text-3xl lg:text-4xl font-semibold leading-tight max-w-md">
               Movie nights feel better{' '}
-              <span className="font-serif italic text-[#e5b887] lg:block">
+              <span
+                className={`font-serif italic block ${
+                  isDark ? 'text-[#e5b887]' : 'text-[#a97d50]'
+                }`}
+              >
                 together.
               </span>
             </h2>
 
             <p
-              className={`mt-2.5 lg:mt-3.5 text-sm sm:text-base max-w-sm ${
+              className={`mt-3 text-sm sm:text-base max-w-sm ${
                 isDark ? 'text-[#9f968d]' : 'text-[#6b6157]'
               }`}
             >
               A cosy little space to watch, laugh and hang out.
             </p>
 
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#how-it-works"
+                onClick={scrollToSection('how-it-works')}
+                className={`text-xs font-medium px-4 py-2 rounded-full border transition ${
+                  isDark
+                    ? 'border-white/12 text-[#d8cfc5] hover:border-[#e5b887]/50 hover:text-[#e5b887]'
+                    : 'border-black/12 text-[#4e453c] hover:border-[#d4a373] hover:text-[#89613c]'
+                }`}
+              >
+                How it works ↓
+              </a>
+              <a
+                href="#about"
+                onClick={scrollToSection('about')}
+                className={`text-xs font-medium px-4 py-2 rounded-full border transition ${
+                  isDark
+                    ? 'border-white/12 text-[#d8cfc5] hover:border-[#e5b887]/50 hover:text-[#e5b887]'
+                    : 'border-black/12 text-[#4e453c] hover:border-[#d4a373] hover:text-[#89613c]'
+                }`}
+              >
+                About Mewvie
+              </a>
+            </div>
+
             <p
-              className={`hidden lg:block mt-12 text-xs ${
+              className={`hidden lg:block mt-10 text-xs ${
                 isDark ? 'text-[#756d65]' : 'text-[#8a7f74]'
               }`}
             >
@@ -463,7 +553,6 @@ function MewvieLanding({
               )}
             </div>
 
-            {/* Mobile Footer Caption */}
             <p
               className={`lg:hidden text-center mt-5 text-xs ${
                 isDark ? 'text-[#756d65]' : 'text-[#8a7f74]'
@@ -474,6 +563,156 @@ function MewvieLanding({
           </section>
         </div>
       </main>
+
+      {/* How It Works Section */}
+      <section
+        id="how-it-works"
+        className={`w-full max-w-6xl mx-auto px-5 sm:px-8 py-16 border-t scroll-mt-6 ${
+          isDark ? 'border-white/8' : 'border-black/8'
+        }`}
+      >
+        <div className="text-center max-w-lg mx-auto">
+          <p
+            className={`text-[10px] sm:text-xs font-bold tracking-[0.22em] uppercase ${
+              isDark ? 'text-[#e5b887]' : 'text-[#a97d50]'
+            }`}
+          >
+            How it works
+          </p>
+          <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight">
+            Three simple steps to movie night
+          </h2>
+          <p
+            className={`mt-2 text-sm ${
+              isDark ? 'text-[#9f968d]' : 'text-[#6b6157]'
+            }`}
+          >
+            No downloads, no accounts — just open a room and press play.
+          </p>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+          {HOW_IT_WORKS_STEPS.map(({ step, title, description, icon }) => (
+            <div
+              key={step}
+              className={`rounded-2xl p-6 border transition ${
+                isDark
+                  ? 'bg-[#171615]/90 border-white/10 hover:border-[#e5b887]/35'
+                  : 'bg-white/90 border-black/10 hover:border-[#d4a373]/60'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span
+                  className={`w-10 h-10 rounded-xl grid place-items-center ${
+                    isDark
+                      ? 'bg-[#e5b887]/12 text-[#e5b887]'
+                      : 'bg-[#d4a373]/18 text-[#89613c]'
+                  }`}
+                >
+                  {icon}
+                </span>
+                <span
+                  className={`text-xs font-bold tracking-[0.18em] ${
+                    isDark ? 'text-[#7d746b]' : 'text-[#9a8e82]'
+                  }`}
+                >
+                  {step}
+                </span>
+              </div>
+
+              <h3 className="mt-5 text-base font-semibold">{title}</h3>
+              <p
+                className={`mt-2 text-sm leading-relaxed ${
+                  isDark ? 'text-[#9f968d]' : 'text-[#6b6157]'
+                }`}
+              >
+                {description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section
+        id="about"
+        className={`w-full max-w-6xl mx-auto px-5 sm:px-8 py-16 border-t scroll-mt-6 ${
+          isDark ? 'border-white/8' : 'border-black/8'
+        }`}
+      >
+        <div
+          className={`rounded-3xl p-7 sm:p-10 border ${
+            isDark
+              ? 'bg-[#181716]/90 border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.4)]'
+              : 'bg-white/90 border-black/10 shadow-[0_18px_45px_rgba(80,60,40,0.07)]'
+          }`}
+        >
+          <div className="max-w-2xl mx-auto text-center">
+            <p
+              className={`text-[10px] sm:text-xs font-bold tracking-[0.22em] uppercase ${
+                isDark ? 'text-[#e5b887]' : 'text-[#a97d50]'
+              }`}
+            >
+              About Mewvie
+            </p>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight">
+              Built for cosy watch parties with your favourite people
+            </h2>
+            <p
+              className={`mt-3 text-sm sm:text-base leading-relaxed ${
+                isDark ? 'text-[#a79e95]' : 'text-[#63594f]'
+              }`}
+            >
+              Mewvie makes watching local movie files together effortless — whether
+              you're miles apart or just having a relaxed night in. Stream directly
+              from the host's device, react in real time, chat beside the video,
+              and keep things playful with your little cat companion.
+            </p>
+          </div>
+
+          <div className="mt-9 grid grid-cols-1 md:grid-cols-3 gap-5">
+            {ABOUT_HIGHLIGHTS.map(({ title, description }) => (
+              <div
+                key={title}
+                className={`rounded-2xl p-5 border text-center ${
+                  isDark
+                    ? 'bg-[#131211] border-white/8'
+                    : 'bg-[#faf6f1] border-black/8'
+                }`}
+              >
+                <h3 className="text-sm font-semibold">{title}</h3>
+                <p
+                  className={`mt-1.5 text-xs sm:text-sm leading-relaxed ${
+                    isDark ? 'text-[#9a9188]' : 'text-[#6b6157]'
+                  }`}
+                >
+                  {description}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-9 flex justify-center">
+            <a
+              href="#top"
+              onClick={scrollToSection('top')}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#e5b887] to-[#d4a373] text-[#161310] text-sm font-semibold shadow-[0_8px_24px_rgba(229,184,135,0.2)] hover:brightness-105 transition"
+            >
+              <span>Start a movie night</span>
+              <span aria-hidden="true">↑</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer
+        className={`w-full max-w-6xl mx-auto px-5 sm:px-8 py-8 border-t text-center text-xs ${
+          isDark ? 'border-white/8 text-[#7c736a]' : 'border-black/8 text-[#8a7f74]'
+        }`}
+      >
+        Made for movie nights and midnight snacks ♡
+      </footer>
     </div>
   )
 }
@@ -2016,7 +2255,7 @@ function App() {
             </label>
           </div>
 
-          {/* Classy Main Control Dock (Messages button removed) */}
+          {/* Classy Main Control Dock */}
           <nav
             className={`meeting-toolbar control-dock ${
               toolbarVisible ? 'visible' : 'hidden'
