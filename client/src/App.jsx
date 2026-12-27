@@ -363,36 +363,36 @@ function MewvieLanding({
 
       {/* Main hero split */}
       <main className="w-full max-w-6xl mx-auto px-6 sm:px-10 py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-        {/* Centered left column with single logo */}
+        {/* Centered left column with larger logo and title */}
         <section className="lg:col-span-5 flex flex-col items-center text-center">
-          <div className="relative mb-5">
+          <div className="relative mb-6">
             <div
-              className="absolute inset-0 rounded-full blur-2xl pointer-events-none"
+              className="absolute -inset-3 rounded-full blur-2xl pointer-events-none"
               style={{
                 background: isDark
-                  ? 'radial-gradient(circle, rgba(223,177,134,0.3) 0%, rgba(223,177,134,0) 70%)'
+                  ? 'radial-gradient(circle, rgba(223,177,134,0.32) 0%, rgba(223,177,134,0) 70%)'
                   : 'radial-gradient(circle, rgba(200,146,98,0.28) 0%, rgba(200,146,98,0) 70%)'
               }}
             />
-            <OriginalMewvieCat className="relative w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_10px_24px_rgba(217,168,124,0.28)]" />
+            <OriginalMewvieCat className="relative w-32 h-32 sm:w-36 sm:h-36 drop-shadow-[0_12px_28px_rgba(217,168,124,0.3)]" />
           </div>
 
           <h1
-            className="text-5xl sm:text-6xl font-black tracking-tight leading-none mb-3"
+            className="text-6xl sm:text-7xl font-black tracking-tight leading-none mb-3.5"
             style={{ color: isDark ? '#dfb186' : '#a87447' }}
           >
             Mewvie
           </h1>
 
           <p
-            className={`text-xs font-bold tracking-[0.28em] uppercase mb-7 ${
+            className={`text-xs sm:text-sm font-bold tracking-[0.28em] uppercase mb-8 ${
               isDark ? 'text-[#e3b587]' : 'text-[#8c6038]'
             }`}
           >
             YOUR LITTLE MOVIE UNIVERSE
           </p>
 
-          <h2 className="text-3xl sm:text-4xl font-bold leading-tight tracking-tight mb-4 max-w-md">
+          <h2 className="text-3xl sm:text-[2.6rem] font-bold leading-tight tracking-tight mb-4 max-w-lg">
             Movie nights feel better{' '}
             <em
               className="italic font-serif font-semibold"
@@ -403,7 +403,7 @@ function MewvieLanding({
           </h2>
 
           <p
-            className={`text-base sm:text-lg leading-relaxed max-w-sm mb-8 ${
+            className={`text-lg sm:text-[1.15rem] leading-relaxed max-w-md mb-8 ${
               isDark ? 'text-[#aba298]' : 'text-[#5e5147]'
             }`}
           >
@@ -411,7 +411,7 @@ function MewvieLanding({
           </p>
 
           <p
-            className={`text-xs tracking-wide ${
+            className={`text-xs sm:text-sm tracking-wide ${
               isDark ? 'text-[#7f766e]' : 'text-[#8b7b6e]'
             }`}
           >
