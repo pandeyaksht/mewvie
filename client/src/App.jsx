@@ -7,14 +7,14 @@ const rtcConfig = {
   iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
 }
 
+const EMOJIS = ['❤️', '😂', '🔥', '👏', '😮', '😭', '😍', '🎉']
+
 const DEFAULT_ROOM_FEATURES = {
   videoChat: true,
   textChat: true,
   scribble: false,
   reactions: true
 }
-
-const EMOJIS = ['❤️', '😂', '🔥', '👏', '😮', '😭', '😍', '🎉']
 
 const CAT_DESIGNS = {
   starting: { name: 'Milo', message: 'Let’s watch together! ♡' },
@@ -115,7 +115,7 @@ const CAT_OVERLAY_STYLES = `
 }
 `
 
-/* -------------------- FRONT PAGE / LANDING -------------------- */
+/* -------------------- ICONS & MASCOT -------------------- */
 
 const OriginalMewvieCat = ({ className = 'w-16 h-16' }) => (
   <svg
@@ -125,6 +125,7 @@ const OriginalMewvieCat = ({ className = 'w-16 h-16' }) => (
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
   >
+    {/* Cat Face & Ears Base */}
     <path
       d="M26 38L20 12L44 26C48 25 52 25 56 26L80 12L74 38C82 44 84 52 82 60C79 72 68 79 50 79C32 79 21 72 18 60C16 52 18 44 26 38Z"
       fill="#efb8a0"
@@ -132,14 +133,29 @@ const OriginalMewvieCat = ({ className = 'w-16 h-16' }) => (
       strokeWidth="3.2"
       strokeLinejoin="round"
     />
+    {/* Inner Ears */}
     <path d="M25 35L22 17L38 27" fill="#e59595" opacity="0.5" />
     <path d="M75 35L78 17L62 27" fill="#e59595" opacity="0.5" />
-    <path d="M32 46C35 42 39 42 41 46" stroke="#2d201c" strokeWidth="3" strokeLinecap="round" />
-    <path d="M59 46C62 42 66 42 68 46" stroke="#2d201c" strokeWidth="3" strokeLinecap="round" />
+    {/* Eyes (Happy Closed Curves) */}
+    <path
+      d="M32 46C35 42 39 42 41 46"
+      stroke="#2d201c"
+      strokeWidth="3"
+      strokeLinecap="round"
+    />
+    <path
+      d="M59 46C62 42 66 42 68 46"
+      stroke="#2d201c"
+      strokeWidth="3"
+      strokeLinecap="round"
+    />
+    {/* Blushing Cheeks */}
     <circle cx="28" cy="54" r="5" fill="#e59595" opacity="0.65" />
     <circle cx="72" cy="54" r="5" fill="#e59595" opacity="0.65" />
+    {/* Whiskers */}
     <path d="M19 50H11 M19 54H10 M20 58H12" stroke="#2d201c" strokeWidth="2" strokeLinecap="round" />
     <path d="M81 50H89 M81 54H90 M80 58H88" stroke="#2d201c" strokeWidth="2" strokeLinecap="round" />
+    {/* Nose and Mouth */}
     <path
       d="M44 54C46 57 48 57 50 54C52 57 54 57 56 54"
       stroke="#2d201c"
@@ -148,6 +164,38 @@ const OriginalMewvieCat = ({ className = 'w-16 h-16' }) => (
     />
   </svg>
 )
+
+function MicIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="9" y="3" width="6" height="11" rx="3" />
+      <path d="M5 11a7 7 0 0 0 14 0" />
+      <path d="M12 18v3" />
+      <path className="slash" d="M4 4l16 16" />
+    </svg>
+  )
+}
+
+function CameraIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="6" width="13" height="12" rx="2.5" />
+      <path d="m16 10 5-3v10l-5-3" />
+      <path className="slash" d="M4 4l16 16" />
+    </svg>
+  )
+}
+
+function MewvieLogo({ small = false }) {
+  return (
+    <div className={`mewvie-logo ${small ? 'small' : ''}`}>
+      <OriginalMewvieCat className={small ? 'w-9 h-9 shrink-0' : 'w-14 h-14 shrink-0'} />
+      <span>Mewvie</span>
+    </div>
+  )
+}
+
+/* -------------------- LANDING PAGE -------------------- */
 
 const LANDING_FEATURES = [
   {
@@ -175,7 +223,7 @@ const LANDING_FEATURES = [
     icon: (
       <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 20h9" />
-        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z" />
+        <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5Z" />
       </svg>
     )
   },
@@ -185,9 +233,9 @@ const LANDING_FEATURES = [
     icon: (
       <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="9" />
-        <path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2" />
-        <circle cx="9.2" cy="10" r="0.8" fill="currentColor" stroke="none" />
-        <circle cx="14.8" cy="10" r="0.8" fill="currentColor" stroke="none" />
+        <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+        <circle cx="9" cy="10" r="0.8" fill="currentColor" stroke="none" />
+        <circle cx="15" cy="10" r="0.8" fill="currentColor" stroke="none" />
       </svg>
     )
   }
@@ -196,573 +244,513 @@ const LANDING_FEATURES = [
 const HOW_IT_WORKS_STEPS = [
   {
     step: '01',
-    title: 'Create a private room',
-    description:
-      'Enter your name, pick the features you want (video chat, text, reactions, or scribble), and generate a 6-character room code.',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="5" width="18" height="14" rx="3" />
-        <path d="M12 9v6M9 12h6" />
-      </svg>
-    )
+    title: 'Create your room',
+    description: 'Pick a display name, choose the room features you want, and get a private 6-character invite code in seconds.'
   },
   {
     step: '02',
-    title: 'Choose any video file',
-    description:
-      'Select a movie straight from your computer. Playback stays in sync automatically whenever the host plays, pauses, or seeks.',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M10 9l5 3-5 3V9Z" fill="currentColor" stroke="none" />
-      </svg>
-    )
+    title: 'Share your movie',
+    description: 'Select any video file directly from your computer. It streams straight to friends — no uploads or waiting.'
   },
   {
     step: '03',
-    title: 'Share the code & hang out',
-    description:
-      'Invite up to 10 friends with your room code to watch together with live chat, camera, voice, emoji reactions, and optional doodles.',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="3.5" />
-        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a3.5 3.5 0 0 1 0 6.75" />
-      </svg>
-    )
+    title: 'Watch & hang out',
+    description: 'Playback stays synced for everyone while you chat, react with emojis, hop on cam/mic, or doodle together.'
   }
 ]
 
 const ABOUT_HIGHLIGHTS = [
   {
-    title: 'No sign-ups required',
-    description: 'Just pick a display name and jump straight into a movie night in seconds.'
+    title: 'Private by design',
+    description: 'Your video streams peer-to-peer between you and your guests, so files never sit on a third-party server.'
   },
   {
-    title: 'Host stays in control',
-    description: 'Turn video, chat, reactions, or scribble on or off for the whole room or per guest.'
+    title: 'Host in full control',
+    description: 'Toggle camera, text chat, scribble, or reactions for the whole room — or manage permissions per guest anytime.'
   },
   {
-    title: 'Direct peer-to-peer streaming',
-    description: 'Your movie streams directly from the host to your friends without uploading files to a server.'
+    title: 'Made to feel cosy',
+    description: 'Warm dark & light modes, floating messages, gentle cat companions, and a clean layout built for long nights.'
   }
 ]
 
 function MewvieLanding({
   name,
-  onNameChange,
+  setName,
   roomCode,
-  onRoomCodeChange,
-  features,
-  onToggleFeature,
+  setRoomCode,
+  roomFeatures,
+  setRoomFeatures,
   onCreateRoom,
   onJoinRoom,
   error,
-  isDark,
+  theme,
   onToggleTheme
 }) {
-  const scrollToSection = id => event => {
-    event.preventDefault()
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const isDark = theme === 'dark'
+
+  const toggleFeature = key => {
+    setRoomFeatures(prev => ({
+      ...prev,
+      [key]: !prev[key]
+    }))
   }
+
+  const scrollToSection = id => {
+    const target = document.getElementById(id)
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
+  const camelCardClass = isDark
+    ? 'bg-[#1a1816]/95 border border-[#d9a87c]/45 ring-1 ring-[#d9a87c]/20 shadow-[0_0_24px_rgba(217,168,124,0.14),0_20px_50px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(243,209,173,0.22)]'
+    : 'bg-white/95 border border-[#c89262]/45 ring-1 ring-[#c89262]/15 shadow-[0_0_20px_rgba(200,146,98,0.14),0_18px_40px_rgba(68,42,24,0.08),inset_0_1px_0_rgba(255,244,230,0.85)]'
+
+  const camelSubCardClass = isDark
+    ? 'bg-[#1a1816]/85 border border-[#d9a87c]/30 ring-1 ring-[#d9a87c]/10 shadow-[0_0_18px_rgba(217,168,124,0.08),inset_0_1px_0_rgba(243,209,173,0.14)]'
+    : 'bg-white/90 border border-[#c89262]/30 ring-1 ring-[#c89262]/10 shadow-[0_10px_28px_rgba(68,42,24,0.06),inset_0_1px_0_rgba(255,244,230,0.8)]'
 
   return (
     <div
       id="top"
-      className={`min-h-screen w-full transition-colors duration-300 flex flex-col ${
-        isDark ? 'bg-[#121212] text-[#f3eee8]' : 'bg-[#faf6f1] text-[#1e1a16]'
+      className={`min-h-screen flex flex-col transition-colors duration-300 ${
+        isDark
+          ? 'bg-[#121212] text-[#f5efe8]'
+          : 'bg-[#f8f3ec] text-[#261f1a]'
       }`}
     >
-      {/* Subtle Warm Background Glow */}
-      <div
-        className="pointer-events-none fixed inset-0 -z-10"
-        style={{
-          background: isDark
-            ? 'radial-gradient(circle at 20% 25%, rgba(212,163,115,0.08), transparent 45%), radial-gradient(circle at 80% 75%, rgba(239,184,160,0.06), transparent 40%)'
-            : 'radial-gradient(circle at 20% 25%, rgba(212,163,115,0.12), transparent 45%), radial-gradient(circle at 80% 75%, rgba(239,184,160,0.10), transparent 40%)'
-        }}
-      />
+      {/* Clean top-right navbar (no duplicate logo on the left) */}
+      <header className="w-full max-w-6xl mx-auto px-6 sm:px-10 pt-6 pb-2 flex items-center justify-end gap-5 sm:gap-7">
+        <button
+          type="button"
+          onClick={() => scrollToSection('how-it-works')}
+          className={`text-sm font-medium transition-colors cursor-pointer ${
+            isDark
+              ? 'text-[#b5aba1] hover:text-[#e3b587]'
+              : 'text-[#6c5e52] hover:text-[#8f5f35]'
+          }`}
+        >
+          How it works
+        </button>
 
-      {/* Minimal Header (no duplicate logo) */}
-      <header className="w-full max-w-6xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-end gap-4">
-        <nav className="flex items-center gap-4 sm:gap-6 whitespace-nowrap">
-          <a
-            href="#how-it-works"
-            onClick={scrollToSection('how-it-works')}
-            className={`text-xs sm:text-sm font-medium transition ${
-              isDark ? 'text-[#b8afa6] hover:text-[#e5b887]' : 'text-[#63594f] hover:text-[#a97d50]'
-            }`}
-          >
-            How it works
-          </a>
-          <a
-            href="#about"
-            onClick={scrollToSection('about')}
-            className={`text-xs sm:text-sm font-medium transition ${
-              isDark ? 'text-[#b8afa6] hover:text-[#e5b887]' : 'text-[#63594f] hover:text-[#a97d50]'
-            }`}
-          >
-            About
-          </a>
+        <button
+          type="button"
+          onClick={() => scrollToSection('about')}
+          className={`text-sm font-medium transition-colors cursor-pointer ${
+            isDark
+              ? 'text-[#b5aba1] hover:text-[#e3b587]'
+              : 'text-[#6c5e52] hover:text-[#8f5f35]'
+          }`}
+        >
+          About
+        </button>
 
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label="Toggle Light or Dark mode"
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
-              isDark
-                ? 'bg-[#1f1c19] border-white/15 text-[#f3eee8] hover:border-[#e5b887]/60'
-                : 'bg-white border-black/10 text-[#1e1a16] hover:border-[#d4a373]'
-            }`}
-          >
-            <span>{isDark ? '☀' : '🌙'}</span>
-            <span>{isDark ? 'Light' : 'Dark'}</span>
-          </button>
-        </nav>
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+            isDark
+              ? 'bg-[#1d1a18] border-[#d9a87c]/30 text-[#f2e8dc] hover:border-[#d9a87c]/60'
+              : 'bg-white border-[#c89262]/35 text-[#2c231d] hover:border-[#c89262]/70 shadow-sm'
+          }`}
+          title="Toggle light/dark mode"
+        >
+          <span aria-hidden="true">{isDark ? '☀' : '☾'}</span>
+          <span>{isDark ? 'Light mode' : 'Dark mode'}</span>
+        </button>
       </header>
 
-      {/* Main Hero */}
-      <main className="w-full max-w-6xl mx-auto px-5 sm:px-8 pt-4 pb-12 lg:py-14">
-        <div className="w-full max-w-md mx-auto lg:max-w-none grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          {/* Left Column: Centered Single Logo & Hero Copy */}
-          <section className="flex flex-col items-center text-center">
-            <OriginalMewvieCat className="w-24 h-24 lg:w-28 lg:h-28 drop-shadow-[0_0_24px_rgba(239,184,160,0.28)]" />
-
-            <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight text-[#d4a373]">
-              Mewvie
-            </h1>
-            <p
-              className={`mt-1.5 text-[10px] sm:text-xs font-bold tracking-[0.22em] uppercase ${
-                isDark ? 'text-[#e5b887]' : 'text-[#a97d50]'
-              }`}
-            >
-              YOUR LITTLE MOVIE UNIVERSE
-            </p>
-
-            <h2 className="mt-6 text-2xl sm:text-3xl lg:text-4xl font-semibold leading-tight max-w-md">
-              Movie nights feel better{' '}
-              <span
-                className={`font-serif italic block ${
-                  isDark ? 'text-[#e5b887]' : 'text-[#a97d50]'
-                }`}
-              >
-                together.
-              </span>
-            </h2>
-
-            <p
-              className={`mt-3 text-sm sm:text-base max-w-sm ${
-                isDark ? 'text-[#9f968d]' : 'text-[#6b6157]'
-              }`}
-            >
-              A cosy little space to watch, laugh and hang out.
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="#how-it-works"
-                onClick={scrollToSection('how-it-works')}
-                className={`text-xs font-medium px-4 py-2 rounded-full border transition ${
-                  isDark
-                    ? 'border-white/12 text-[#d8cfc5] hover:border-[#e5b887]/50 hover:text-[#e5b887]'
-                    : 'border-black/12 text-[#4e453c] hover:border-[#d4a373] hover:text-[#89613c]'
-                }`}
-              >
-                How it works ↓
-              </a>
-              <a
-                href="#about"
-                onClick={scrollToSection('about')}
-                className={`text-xs font-medium px-4 py-2 rounded-full border transition ${
-                  isDark
-                    ? 'border-white/12 text-[#d8cfc5] hover:border-[#e5b887]/50 hover:text-[#e5b887]'
-                    : 'border-black/12 text-[#4e453c] hover:border-[#d4a373] hover:text-[#89613c]'
-                }`}
-              >
-                About Mewvie
-              </a>
-            </div>
-
-            <p
-              className={`hidden lg:block mt-10 text-xs ${
-                isDark ? 'text-[#756d65]' : 'text-[#8a7f74]'
-              }`}
-            >
-              Made for movie nights and midnight snacks ♡
-            </p>
-          </section>
-
-          {/* Right Column: Compact Room Card */}
-          <section className="w-full">
+      {/* Main hero split */}
+      <main className="w-full max-w-6xl mx-auto px-6 sm:px-10 py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        {/* Centered left column with single logo */}
+        <section className="lg:col-span-5 flex flex-col items-center text-center">
+          <div className="relative mb-5">
             <div
-              className={`w-full rounded-3xl p-6 sm:p-8 border backdrop-blur-xl transition-colors ${
-                isDark
-                  ? 'bg-[#1a1a1a]/90 border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,245,232,0.08)]'
-                  : 'bg-white/90 border-black/10 shadow-[0_20px_50px_rgba(80,60,40,0.08)]'
-              }`}
+              className="absolute inset-0 rounded-full blur-2xl pointer-events-none"
+              style={{
+                background: isDark
+                  ? 'radial-gradient(circle, rgba(223,177,134,0.3) 0%, rgba(223,177,134,0) 70%)'
+                  : 'radial-gradient(circle, rgba(200,146,98,0.28) 0%, rgba(200,146,98,0) 70%)'
+              }}
+            />
+            <OriginalMewvieCat className="relative w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_10px_24px_rgba(217,168,124,0.28)]" />
+          </div>
+
+          <h1
+            className="text-5xl sm:text-6xl font-black tracking-tight leading-none mb-3"
+            style={{ color: isDark ? '#dfb186' : '#a87447' }}
+          >
+            Mewvie
+          </h1>
+
+          <p
+            className={`text-xs font-bold tracking-[0.28em] uppercase mb-7 ${
+              isDark ? 'text-[#e3b587]' : 'text-[#8c6038]'
+            }`}
+          >
+            YOUR LITTLE MOVIE UNIVERSE
+          </p>
+
+          <h2 className="text-3xl sm:text-4xl font-bold leading-tight tracking-tight mb-4 max-w-md">
+            Movie nights feel better{' '}
+            <em
+              className="italic font-serif font-semibold"
+              style={{ color: isDark ? '#e6b88a' : '#a87447' }}
             >
-              <form onSubmit={onCreateRoom} className="space-y-5">
-                {/* Display Name Input */}
-                <div>
-                  <label
-                    htmlFor="displayName"
-                    className="block text-xs font-semibold mb-2"
-                  >
-                    Your display name
-                  </label>
-                  <input
-                    id="displayName"
-                    type="text"
-                    value={name}
-                    onChange={e => onNameChange(e.target.value)}
-                    placeholder="What should we call you?"
-                    maxLength={24}
-                    className={`w-full h-11 px-4 rounded-xl text-sm border outline-none transition ${
-                      isDark
-                        ? 'bg-[#121212] border-white/12 text-[#f3eee8] placeholder:text-[#6f6861] focus:border-[#e5b887]'
-                        : 'bg-[#faf6f1] border-black/12 text-[#1e1a16] placeholder:text-[#8e8479] focus:border-[#d4a373]'
-                    }`}
-                  />
-                </div>
+              together.
+            </em>
+          </h2>
 
-                {/* Create Room Heading */}
-                <div>
-                  <h3 className="text-base font-semibold">Create a room</h3>
-                  <p
-                    className={`text-xs mt-0.5 ${
-                      isDark ? 'text-[#9a9188]' : 'text-[#6e645a]'
-                    }`}
-                  >
-                    Start a movie night and invite your favourite people.
-                  </p>
-                </div>
+          <p
+            className={`text-base sm:text-lg leading-relaxed max-w-sm mb-8 ${
+              isDark ? 'text-[#aba298]' : 'text-[#5e5147]'
+            }`}
+          >
+            A cosy little space to watch, laugh and hang out.
+          </p>
 
-                {/* Feature Toggles */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {LANDING_FEATURES.map(({ key, label, icon }) => {
-                    const checked = Boolean(features[key])
-                    return (
-                      <label
-                        key={key}
-                        className={`flex items-center justify-between gap-2.5 px-3.5 py-3 rounded-xl border cursor-pointer select-none transition ${
-                          checked
-                            ? isDark
-                              ? 'bg-[#221f1c] border-[#e5b887]/40 text-[#f3eee8]'
-                              : 'bg-[#fbf3ea] border-[#d4a373]/60 text-[#1e1a16]'
-                            : isDark
-                              ? 'bg-[#151515] border-white/10 text-[#9f968d] hover:border-white/20'
-                              : 'bg-[#f6f2ed] border-black/10 text-[#665c52] hover:border-black/20'
-                        }`}
-                      >
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => onToggleFeature(key)}
-                          className="sr-only"
-                        />
-                        <span className="flex items-center gap-2 text-xs sm:text-[13px] font-medium">
-                          <span className={checked ? 'text-[#e5b887]' : 'opacity-60'}>
-                            {icon}
-                          </span>
-                          {label}
-                        </span>
-                        <span
-                          className={`w-4 h-4 rounded shrink-0 flex items-center justify-center border text-[10px] font-bold transition ${
-                            checked
-                              ? 'bg-[#e5b887] border-[#e5b887] text-[#121212]'
-                              : isDark
-                                ? 'border-white/25 bg-transparent'
-                                : 'border-black/25 bg-transparent'
-                          }`}
-                        >
-                          {checked && '✓'}
-                        </span>
-                      </label>
-                    )
-                  })}
-                </div>
+          <p
+            className={`text-xs tracking-wide ${
+              isDark ? 'text-[#7f766e]' : 'text-[#8b7b6e]'
+            }`}
+          >
+            Made for movie nights and midnight snacks ♡
+          </p>
+        </section>
 
-                {/* Primary CTA */}
-                <button
-                  type="submit"
-                  className="w-full h-12 rounded-xl bg-gradient-to-r from-[#e5b887] to-[#d4a373] text-[#161310] font-semibold text-sm flex items-center justify-center gap-2 shadow-[0_8px_24px_rgba(229,184,135,0.2)] hover:brightness-105 active:scale-[0.99] transition cursor-pointer"
-                >
-                  <span>Create movie room</span>
-                  <span aria-hidden="true">↗</span>
-                </button>
-              </form>
+        {/* Right column room card with shiny camel border */}
+        <section className="lg:col-span-7 flex justify-center lg:justify-end">
+          <div
+            className={`relative w-full max-w-[560px] rounded-[28px] p-6 sm:p-9 overflow-hidden transition-all ${camelCardClass}`}
+          >
+            {/* Top-edge shiny camel highlight */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-8 top-0 h-[1.5px]"
+              style={{
+                background: isDark
+                  ? 'linear-gradient(90deg, transparent 0%, rgba(243,209,173,0.78) 50%, transparent 100%)'
+                  : 'linear-gradient(90deg, transparent 0%, rgba(200,146,98,0.6) 50%, transparent 100%)'
+              }}
+            />
 
-              {/* Divider */}
-              <div className="my-5 flex items-center gap-3">
-                <div
-                  className={`h-px flex-1 ${
-                    isDark ? 'bg-white/10' : 'bg-black/10'
-                  }`}
-                />
-                <span
-                  className={`text-[10px] font-semibold tracking-[0.18em] uppercase ${
-                    isDark ? 'text-[#8e857c]' : 'text-[#7a7066]'
-                  }`}
-                >
-                  Or join your friends
-                </span>
-                <div
-                  className={`h-px flex-1 ${
-                    isDark ? 'bg-white/10' : 'bg-black/10'
-                  }`}
-                />
-              </div>
-
-              {/* Join Room Row */}
-              <form onSubmit={onJoinRoom} className="flex items-center gap-2.5">
-                <input
-                  type="text"
-                  value={roomCode}
-                  onChange={e => onRoomCodeChange(e.target.value)}
-                  maxLength={6}
-                  placeholder="ROOM CODE"
-                  aria-label="Room code"
-                  className={`flex-1 min-w-0 h-11 px-4 rounded-xl text-sm uppercase tracking-wider border outline-none transition ${
-                    isDark
-                      ? 'bg-[#121212] border-white/12 text-[#f3eee8] placeholder:text-[#6f6861] focus:border-[#e5b887]'
-                      : 'bg-[#faf6f1] border-black/12 text-[#1e1a16] placeholder:text-[#8e8479] focus:border-[#d4a373]'
-                  }`}
-                />
-                <button
-                  type="submit"
-                  className={`h-11 px-5 rounded-xl text-sm font-semibold border whitespace-nowrap transition active:scale-[0.98] cursor-pointer ${
-                    isDark
-                      ? 'bg-[#141312] text-white border-[#e5b887]/45 hover:bg-[#1e1b18] hover:border-[#e5b887]'
-                      : 'bg-[#1e1a16] text-white border-[#d4a373] hover:bg-[#2d2620]'
-                  }`}
-                >
-                  Join room
-                </button>
-              </form>
-
-              {error && (
-                <p
-                  role="alert"
-                  className={`mt-4 text-xs font-medium text-center ${
-                    isDark ? 'text-[#ff9da8]' : 'text-[#b64258]'
-                  }`}
-                >
-                  {error}
-                </p>
-              )}
+            {/* Display name */}
+            <div className="mb-7">
+              <label
+                htmlFor="mewvie-display-name"
+                className={`block text-sm font-semibold mb-2.5 ${
+                  isDark ? 'text-[#f2eae1]' : 'text-[#2b221c]'
+                }`}
+              >
+                Your display name
+              </label>
+              <input
+                id="mewvie-display-name"
+                type="text"
+                value={name}
+                onChange={e => setName(e.target.value)}
+                placeholder="What should we call you?"
+                maxLength={24}
+                className={`w-full px-4 py-3.5 rounded-2xl text-sm border outline-none transition-all ${
+                  isDark
+                    ? 'bg-[#121110] border-[#d9a87c]/20 text-[#f5efe8] placeholder:text-[#6f665e] focus:border-[#d9a87c]/75 focus:ring-2 focus:ring-[#d9a87c]/20'
+                    : 'bg-[#fcf9f4] border-[#c89262]/25 text-[#241d18] placeholder:text-[#9c8e80] focus:border-[#c89262]/75 focus:ring-2 focus:ring-[#c89262]/20'
+                }`}
+              />
             </div>
 
-            <p
-              className={`lg:hidden text-center mt-5 text-xs ${
-                isDark ? 'text-[#756d65]' : 'text-[#8a7f74]'
-              }`}
+            {/* Create room heading */}
+            <div className="mb-5">
+              <h3 className="text-xl font-bold tracking-tight mb-1">
+                Create a room
+              </h3>
+              <p
+                className={`text-sm ${
+                  isDark ? 'text-[#9e948a]' : 'text-[#6c5e52]'
+                }`}
+              >
+                Start a movie night and invite your favourite people.
+              </p>
+            </div>
+
+            {/* Feature toggles */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+              {LANDING_FEATURES.map(feature => {
+                const enabled = Boolean(roomFeatures[feature.key])
+                return (
+                  <button
+                    key={feature.key}
+                    type="button"
+                    onClick={() => toggleFeature(feature.key)}
+                    aria-pressed={enabled}
+                    className={`group flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                      enabled
+                        ? isDark
+                          ? 'bg-[#261f19] border-[#d9a87c]/55 text-[#f7efe6]'
+                          : 'bg-[#f8ede1] border-[#c89262]/60 text-[#2b221c]'
+                        : isDark
+                          ? 'bg-[#141312] border-white/10 text-[#867d75] hover:border-[#d9a87c]/30'
+                          : 'bg-[#f5f0e9] border-black/10 text-[#7c6f64] hover:border-[#c89262]/35'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className={
+                          enabled
+                            ? isDark
+                              ? 'text-[#e3b587]'
+                              : 'text-[#a87447]'
+                            : 'opacity-70'
+                        }
+                      >
+                        {feature.icon}
+                      </span>
+                      <span className="text-sm font-medium truncate">
+                        {feature.label}
+                      </span>
+                    </span>
+
+                    <span
+                      className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border transition-all ${
+                        enabled
+                          ? isDark
+                            ? 'bg-[#dfb186] border-[#dfb186] text-[#1a1510]'
+                            : 'bg-[#b7804f] border-[#b7804f] text-white'
+                          : isDark
+                            ? 'bg-transparent border-white/25'
+                            : 'bg-white border-black/20'
+                      }`}
+                    >
+                      {enabled && (
+                        <svg viewBox="0 0 16 16" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M3.5 8.5 6.5 11.5 12.5 5" />
+                        </svg>
+                      )}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Primary CTA */}
+            <button
+              type="button"
+              onClick={onCreateRoom}
+              className="w-full py-3.5 px-6 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-[0.99]"
+              style={{
+                background: isDark
+                  ? 'linear-gradient(135deg, #e5be96 0%, #d49f71 100%)'
+                  : 'linear-gradient(135deg, #c99462 0%, #a87447 100%)',
+                color: isDark ? '#1c150f' : '#ffffff',
+                boxShadow: isDark
+                  ? '0 10px 28px rgba(217,168,124,0.28)'
+                  : '0 10px 24px rgba(168,116,71,0.28)'
+              }}
             >
-              Made for movie nights and midnight snacks ♡
-            </p>
-          </section>
-        </div>
+              <span>Create movie room</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+
+            {/* Divider */}
+            <div className="flex items-center gap-4 my-6">
+              <div className={`h-px flex-1 ${isDark ? 'bg-[#d9a87c]/18' : 'bg-[#c89262]/22'}`} />
+              <span
+                className={`text-[11px] font-semibold tracking-[0.18em] uppercase ${
+                  isDark ? 'text-[#8c8177]' : 'text-[#8a7a6c]'
+                }`}
+              >
+                OR JOIN YOUR FRIENDS
+              </span>
+              <div className={`h-px flex-1 ${isDark ? 'bg-[#d9a87c]/18' : 'bg-[#c89262]/22'}`} />
+            </div>
+
+            {/* Join room row */}
+            <div className="flex flex-col sm:flex-row gap-3">
+              <input
+                type="text"
+                value={roomCode}
+                onChange={e =>
+                  setRoomCode(
+                    e.target.value
+                      .toUpperCase()
+                      .replace(/[^A-Z0-9]/g, '')
+                      .slice(0, 6)
+                  )
+                }
+                onKeyDown={e => {
+                  if (e.key === 'Enter') onJoinRoom()
+                }}
+                maxLength={6}
+                placeholder="ROOM CODE"
+                className={`flex-1 px-4 py-3.5 rounded-2xl text-sm font-semibold tracking-[0.18em] border outline-none transition-all ${
+                  isDark
+                    ? 'bg-[#121110] border-[#d9a87c]/20 text-[#f5efe8] placeholder:text-[#6f665e] focus:border-[#d9a87c]/75 focus:ring-2 focus:ring-[#d9a87c]/20'
+                    : 'bg-[#fcf9f4] border-[#c89262]/25 text-[#241d18] placeholder:text-[#9c8e80] focus:border-[#c89262]/75 focus:ring-2 focus:ring-[#c89262]/20'
+                }`}
+              />
+
+              <button
+                type="button"
+                onClick={onJoinRoom}
+                className={`px-6 py-3.5 rounded-2xl text-sm font-semibold border transition-all cursor-pointer whitespace-nowrap ${
+                  isDark
+                    ? 'bg-transparent border-[#d9a87c]/45 text-[#f5efe8] hover:bg-[#d9a87c]/12 hover:border-[#d9a87c]/75'
+                    : 'bg-white border-[#c89262]/50 text-[#2b221c] hover:bg-[#f8ede1] hover:border-[#c89262]/80'
+                }`}
+              >
+                Join room
+              </button>
+            </div>
+
+            {error && (
+              <p className="mt-4 text-sm font-medium text-rose-400 text-center">
+                {error}
+              </p>
+            )}
+          </div>
+        </section>
       </main>
 
-      {/* How It Works Section */}
+      {/* How it works section */}
       <section
         id="how-it-works"
-        className={`w-full max-w-6xl mx-auto px-5 sm:px-8 py-16 border-t scroll-mt-6 ${
-          isDark ? 'border-white/8' : 'border-black/8'
-        }`}
+        className="w-full max-w-6xl mx-auto px-6 sm:px-10 py-16 lg:py-20 scroll-mt-6"
       >
-        <div className="text-center max-w-lg mx-auto">
+        <div className="text-center max-w-xl mx-auto mb-12">
           <p
-            className={`text-[10px] sm:text-xs font-bold tracking-[0.22em] uppercase ${
-              isDark ? 'text-[#e5b887]' : 'text-[#a97d50]'
+            className={`text-xs font-bold tracking-[0.26em] uppercase mb-3 ${
+              isDark ? 'text-[#e3b587]' : 'text-[#8c6038]'
             }`}
           >
             How it works
           </p>
-          <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight">
-            Three simple steps to movie night
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+            Start a movie night in three steps
           </h2>
-          <p
-            className={`mt-2 text-sm ${
-              isDark ? 'text-[#9f968d]' : 'text-[#6b6157]'
-            }`}
-          >
-            No downloads, no accounts — just open a room and press play.
+          <p className={isDark ? 'text-[#9e948a]' : 'text-[#6c5e52]'}>
+            No accounts, no downloads, no complicated setup. Just open a room and press play.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
-          {HOW_IT_WORKS_STEPS.map(({ step, title, description, icon }) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {HOW_IT_WORKS_STEPS.map(item => (
             <div
-              key={step}
-              className={`rounded-2xl p-6 border transition ${
-                isDark
-                  ? 'bg-[#171615]/90 border-white/10 hover:border-[#e5b887]/35'
-                  : 'bg-white/90 border-black/10 hover:border-[#d4a373]/60'
-              }`}
+              key={item.step}
+              className={`relative rounded-3xl p-7 overflow-hidden ${camelSubCardClass}`}
             >
-              <div className="flex items-center justify-between">
-                <span
-                  className={`w-10 h-10 rounded-xl grid place-items-center ${
-                    isDark
-                      ? 'bg-[#e5b887]/12 text-[#e5b887]'
-                      : 'bg-[#d4a373]/18 text-[#89613c]'
-                  }`}
-                >
-                  {icon}
-                </span>
-                <span
-                  className={`text-xs font-bold tracking-[0.18em] ${
-                    isDark ? 'text-[#7d746b]' : 'text-[#9a8e82]'
-                  }`}
-                >
-                  {step}
-                </span>
-              </div>
-
-              <h3 className="mt-5 text-base font-semibold">{title}</h3>
-              <p
-                className={`mt-2 text-sm leading-relaxed ${
-                  isDark ? 'text-[#9f968d]' : 'text-[#6b6157]'
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-6 top-0 h-px"
+                style={{
+                  background: isDark
+                    ? 'linear-gradient(90deg, transparent 0%, rgba(243,209,173,0.55) 50%, transparent 100%)'
+                    : 'linear-gradient(90deg, transparent 0%, rgba(200,146,98,0.45) 50%, transparent 100%)'
+                }}
+              />
+              <span
+                className={`inline-block text-xs font-bold tracking-[0.2em] mb-4 ${
+                  isDark ? 'text-[#e3b587]' : 'text-[#a87447]'
                 }`}
               >
-                {description}
+                STEP {item.step}
+              </span>
+              <h3 className="text-lg font-bold mb-2">{item.title}</h3>
+              <p
+                className={`text-sm leading-relaxed ${
+                  isDark ? 'text-[#a3998f]' : 'text-[#5e5147]'
+                }`}
+              >
+                {item.description}
               </p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* About Section */}
+      {/* About section */}
       <section
         id="about"
-        className={`w-full max-w-6xl mx-auto px-5 sm:px-8 py-16 border-t scroll-mt-6 ${
-          isDark ? 'border-white/8' : 'border-black/8'
-        }`}
+        className="w-full max-w-6xl mx-auto px-6 sm:px-10 pt-4 pb-20 scroll-mt-6"
       >
         <div
-          className={`rounded-3xl p-7 sm:p-10 border ${
-            isDark
-              ? 'bg-[#181716]/90 border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.4)]'
-              : 'bg-white/90 border-black/10 shadow-[0_18px_45px_rgba(80,60,40,0.07)]'
-          }`}
+          className={`relative rounded-[28px] p-8 sm:p-12 overflow-hidden ${camelCardClass}`}
         >
-          <div className="max-w-2xl mx-auto text-center">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-10 top-0 h-[1.5px]"
+            style={{
+              background: isDark
+                ? 'linear-gradient(90deg, transparent 0%, rgba(243,209,173,0.72) 50%, transparent 100%)'
+                : 'linear-gradient(90deg, transparent 0%, rgba(200,146,98,0.55) 50%, transparent 100%)'
+            }}
+          />
+
+          <div className="max-w-2xl mb-10">
             <p
-              className={`text-[10px] sm:text-xs font-bold tracking-[0.22em] uppercase ${
-                isDark ? 'text-[#e5b887]' : 'text-[#a97d50]'
+              className={`text-xs font-bold tracking-[0.26em] uppercase mb-3 ${
+                isDark ? 'text-[#e3b587]' : 'text-[#8c6038]'
               }`}
             >
               About Mewvie
             </p>
-            <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight">
-              Built for cosy watch parties with your favourite people
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
+              Built for the people you miss watching movies with.
             </h2>
             <p
-              className={`mt-3 text-sm sm:text-base leading-relaxed ${
-                isDark ? 'text-[#a79e95]' : 'text-[#63594f]'
+              className={`text-base leading-relaxed ${
+                isDark ? 'text-[#aba298]' : 'text-[#5e5147]'
               }`}
             >
-              Mewvie makes watching local movie files together effortless — whether
-              you're miles apart or just having a relaxed night in. Stream directly
-              from the host's device, react in real time, chat beside the video,
-              and keep things playful with your little cat companion.
+              Mewvie keeps movie nights simple, private, and warm — whether you are across the city or across time zones.
             </p>
           </div>
 
-          <div className="mt-9 grid grid-cols-1 md:grid-cols-3 gap-5">
-            {ABOUT_HIGHLIGHTS.map(({ title, description }) => (
-              <div
-                key={title}
-                className={`rounded-2xl p-5 border text-center ${
-                  isDark
-                    ? 'bg-[#131211] border-white/8'
-                    : 'bg-[#faf6f1] border-black/8'
-                }`}
-              >
-                <h3 className="text-sm font-semibold">{title}</h3>
-                <p
-                  className={`mt-1.5 text-xs sm:text-sm leading-relaxed ${
-                    isDark ? 'text-[#9a9188]' : 'text-[#6b6157]'
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            {ABOUT_HIGHLIGHTS.map(item => (
+              <div key={item.title}>
+                <h3
+                  className={`text-base font-bold mb-2 ${
+                    isDark ? 'text-[#f2eae1]' : 'text-[#2b221c]'
                   }`}
                 >
-                  {description}
+                  {item.title}
+                </h3>
+                <p
+                  className={`text-sm leading-relaxed ${
+                    isDark ? 'text-[#9e948a]' : 'text-[#6c5e52]'
+                  }`}
+                >
+                  {item.description}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-9 flex justify-center">
-            <a
-              href="#top"
-              onClick={scrollToSection('top')}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#e5b887] to-[#d4a373] text-[#161310] text-sm font-semibold shadow-[0_8px_24px_rgba(229,184,135,0.2)] hover:brightness-105 transition"
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#d9a87c]/20">
+            <p
+              className={`text-xs ${
+                isDark ? 'text-[#8a8077]' : 'text-[#847467]'
+              }`}
+            >
+              Made for movie nights and midnight snacks ♡
+            </p>
+
+            <button
+              type="button"
+              onClick={() => scrollToSection('top')}
+              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+                isDark
+                  ? 'border-[#d9a87c]/45 text-[#e3b587] hover:bg-[#d9a87c]/12'
+                  : 'border-[#c89262]/45 text-[#8c6038] hover:bg-[#f8ede1]'
+              }`}
             >
               <span>Start a movie night</span>
               <span aria-hidden="true">↑</span>
-            </a>
+            </button>
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer
-        className={`w-full max-w-6xl mx-auto px-5 sm:px-8 py-8 border-t text-center text-xs ${
-          isDark ? 'border-white/8 text-[#7c736a]' : 'border-black/8 text-[#8a7f74]'
-        }`}
-      >
-        Made for movie nights and midnight snacks ♡
-      </footer>
-    </div>
-  )
-}
-
-/* -------------------- CONTROL ICONS -------------------- */
-
-function MicIcon({ muted = false }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-      <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-      <line x1="12" y1="19" x2="12" y2="22" />
-      <line x1="3" y1="3" x2="21" y2="21" className="slash" style={muted ? { opacity: 1 } : undefined} />
-    </svg>
-  )
-}
-
-function CameraIcon({ muted = false }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="2" y="6" width="14" height="12" rx="2.5" />
-      <path d="M22 8.5l-6 3.5 6 3.5V8.5Z" />
-      <line x1="2" y1="3" x2="22" y2="21" className="slash" style={muted ? { opacity: 1 } : undefined} />
-    </svg>
-  )
-}
-
-/* -------------------- MEWVIE WATCH-ROOM LOGO -------------------- */
-
-function MewvieLogo({ small = false }) {
-  return (
-    <div className={`mewvie-logo ${small ? 'small' : ''}`}>
-      <OriginalMewvieCat className={small ? 'w-9 h-9' : 'w-16 h-16'} />
-      <span>Mewvie</span>
     </div>
   )
 }
@@ -1150,6 +1138,7 @@ function App() {
       setCurrentRoom(null)
       setParticipants([])
       setIsHost(false)
+      setRoomFeatures({ ...DEFAULT_ROOM_FEATURES })
       setMovieReady(false)
       setGuestStreamReady(false)
       setMovieUrl('')
@@ -1158,7 +1147,6 @@ function App() {
       setFloatingMessages([])
       setFloatingReactions([])
       setScribbleHistory([])
-      setRoomFeatures({ ...DEFAULT_ROOM_FEATURES })
       setCatVisible(false)
       setMovieProgress(0)
 
@@ -1559,8 +1547,7 @@ function App() {
     }
   }, [])
 
-  const handleCreateRoom = event => {
-    event?.preventDefault()
+  const handleCreateRoom = () => {
     setError('')
 
     if (!name.trim()) {
@@ -1598,8 +1585,7 @@ function App() {
     })
   }
 
-  const handleJoinRoom = event => {
-    event?.preventDefault()
+  const handleJoinRoom = () => {
     setError('')
 
     if (!name.trim()) {
@@ -1937,11 +1923,11 @@ function App() {
     setGuestStreamReady(false)
     setCurrentRoom(null)
     setParticipants([])
+    setRoomFeatures({ ...DEFAULT_ROOM_FEATURES })
     setMessages([])
     setFloatingMessages([])
     setFloatingReactions([])
     setScribbleHistory([])
-    setRoomFeatures({ ...DEFAULT_ROOM_FEATURES })
     setIsHost(false)
     setError('')
     setChatPanelOpen(false)
@@ -2005,32 +1991,19 @@ function App() {
   const canDraw =
     isHost || currentParticipant?.permissions?.scribble !== false
 
-  const streamReady = isHost ? movieReady : guestStreamReady
-  const streamStatusText = isHost
-    ? movieReady
-      ? 'Movie stream is ready'
-      : 'Select a movie to start'
-    : guestStreamReady
-      ? 'Connected to host stream'
-      : 'Connecting to movie'
-
   if (!currentRoom) {
     return (
       <MewvieLanding
         name={name}
-        onNameChange={setName}
+        setName={setName}
         roomCode={roomCode}
-        onRoomCodeChange={value =>
-          setRoomCode(value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6))
-        }
-        features={roomFeatures}
-        onToggleFeature={key =>
-          setRoomFeatures(previous => ({ ...previous, [key]: !previous[key] }))
-        }
+        setRoomCode={setRoomCode}
+        roomFeatures={roomFeatures}
+        setRoomFeatures={setRoomFeatures}
         onCreateRoom={handleCreateRoom}
         onJoinRoom={handleJoinRoom}
         error={error}
-        isDark={theme === 'dark'}
+        theme={theme}
         onToggleTheme={toggleTheme}
       />
     )
@@ -2079,7 +2052,7 @@ function App() {
             <div>
               <h2>{movieName || 'Movie night'}</h2>
               <p>
-                {participants.length} {participants.length === 1 ? 'person' : 'people'} sharing this moment
+                {participants.length} people sharing this moment
               </p>
             </div>
 
@@ -2227,144 +2200,135 @@ function App() {
             )}
           </div>
 
-          {/* Classy Status Row */}
           <div className="movie-footer status-row">
-            <div className={`status-pill ${streamReady ? 'is-ready' : ''}`}>
-              <span className="status-dot" />
-              <span>{streamStatusText}</span>
+            <div className="status-pill">
+              <span
+                className={`status-dot ${
+                  (isHost ? movieReady : guestStreamReady) ? 'is-ready' : ''
+                }`}
+              />
+              <span>
+                {isHost
+                  ? movieReady
+                    ? 'Movie stream is ready'
+                    : 'Select a movie to start'
+                  : guestStreamReady
+                    ? 'Connected to host stream'
+                    : 'Connecting to movie'}
+              </span>
             </div>
 
-            <label className="checkbox-pill" title="Toggle floating messages">
-              <span className="checkbox-pill-label">Floating messages</span>
+            <label className="checkbox-pill">
               <input
                 type="checkbox"
                 checked={showFloatingMessages}
-                onChange={e => setShowFloatingMessages(e.target.checked)}
+                onChange={e =>
+                  setShowFloatingMessages(e.target.checked)
+                }
               />
               <span className="check-box" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none">
-                  <path
-                    d="M3.5 8.5L6.5 11.5L12.5 4.5"
-                    stroke="#181412"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 5" />
                 </svg>
               </span>
+              <span>Floating messages</span>
             </label>
           </div>
 
-          {/* Classy Main Control Dock */}
-          <nav
+          <div
             className={`meeting-toolbar control-dock ${
               toolbarVisible ? 'visible' : 'hidden'
             }`}
-            aria-label="Call controls"
             onMouseEnter={pinToolbar}
             onMouseLeave={showToolbar}
           >
             <button
-              className={`ctrl-btn ${!micOn ? 'is-muted' : 'is-active'}`}
+              type="button"
+              className={`ctrl-btn ${micOn ? 'is-active' : 'is-muted'}`}
               onClick={() => toggleMedia('mic')}
-              aria-label="Toggle microphone"
-              aria-pressed={micOn}
               title={micOn ? 'Mute microphone' : 'Unmute microphone'}
+              aria-label="Microphone"
             >
-              <MicIcon muted={!micOn} />
-              <span>Mic</span>
+              <span className="ctrl-icon">
+                <MicIcon size={18} />
+              </span>
+              <span className="ctrl-label">Mic</span>
             </button>
 
             <button
-              className={`ctrl-btn ${!camOn ? 'is-muted' : 'is-active'}`}
+              type="button"
+              className={`ctrl-btn ${camOn ? 'is-active' : 'is-muted'}`}
               onClick={() => toggleMedia('cam')}
-              aria-label="Toggle camera"
-              aria-pressed={camOn}
-              title={camOn ? 'Turn camera off' : 'Turn camera on'}
+              title={camOn ? 'Turn off camera' : 'Turn on camera'}
+              aria-label="Camera"
             >
-              <CameraIcon muted={!camOn} />
-              <span>Camera</span>
+              <span className="ctrl-icon">
+                <CameraIcon size={18} />
+              </span>
+              <span className="ctrl-label">Camera</span>
             </button>
 
             <button
+              type="button"
               className={`ctrl-btn ${videoPanelOpen ? 'is-active' : ''}`}
               onClick={() => setVideoPanelOpen(previous => !previous)}
-              aria-label="People"
-              aria-pressed={videoPanelOpen}
               title="Participants"
+              aria-label="People"
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="3.5" />
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                <path d="M16 3.13a3.5 3.5 0 0 1 0 6.75" />
-              </svg>
-              <span>People</span>
+              <span className="ctrl-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </span>
+              <span className="ctrl-label">People</span>
             </button>
 
             <button
+              type="button"
               className={`ctrl-btn ${chatPanelOpen ? 'is-active' : ''}`}
               onClick={() => setChatPanelOpen(previous => !previous)}
-              aria-label="Chat"
-              aria-pressed={chatPanelOpen}
               title="Chat"
+              aria-label="Chat"
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
-              </svg>
-              <span>Chat</span>
+              <span className="ctrl-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+              </span>
+              <span className="ctrl-label">Chat</span>
             </button>
 
             <div className="reaction-toolbar">
               <button
+                type="button"
                 className="ctrl-btn"
-                aria-label="React"
                 title="Reactions"
+                aria-label="Reactions"
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2" />
-                  <circle cx="9.2" cy="10" r="0.8" fill="currentColor" stroke="none" />
-                  <circle cx="14.8" cy="10" r="0.8" fill="currentColor" stroke="none" />
-                  <path d="M19 2v4M17 4h4" strokeWidth="1.5" />
-                </svg>
-                <span>React</span>
+                <span className="ctrl-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                    <line x1="9" y1="9.5" x2="9.01" y2="9.5" strokeWidth="2.4" />
+                    <line x1="15" y1="9.5" x2="15.01" y2="9.5" strokeWidth="2.4" />
+                  </svg>
+                </span>
+                <span className="ctrl-label">React</span>
               </button>
 
               <div className="reaction-menu">
                 {EMOJIS.map(emoji => (
                   <button
                     key={emoji}
+                    type="button"
                     onClick={() => sendReaction(emoji)}
                     disabled={
                       !reactionsFeatureEnabled ||
                       currentParticipant?.permissions?.reactions === false
                     }
-                    aria-label={`Send ${emoji} reaction`}
                   >
                     {emoji}
                   </button>
@@ -2373,51 +2337,39 @@ function App() {
             </div>
 
             <button
+              type="button"
               className={`ctrl-btn ${videoPanelOpen ? 'is-active' : ''}`}
               onClick={() => setVideoPanelOpen(previous => !previous)}
-              aria-label="Video panel"
-              aria-pressed={videoPanelOpen}
               title="Toggle video panel"
+              aria-label="Video panel"
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="3" y="5" width="18" height="14" rx="2.5" />
-                <rect x="5.5" y="7.5" width="5.5" height="4" rx="1" fill="currentColor" stroke="none" />
-                <rect x="13" y="12.5" width="5.5" height="4" rx="1" fill="currentColor" stroke="none" />
-              </svg>
-              <span>Video panel</span>
+              <span className="ctrl-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                  <line x1="15" y1="4" x2="15" y2="20" />
+                </svg>
+              </span>
+              <span className="ctrl-label">Video panel</span>
             </button>
 
             <span className="dock-divider" aria-hidden="true" />
 
             <button
+              type="button"
               className="ctrl-btn leave-btn"
               onClick={handleLeaveRoom}
-              aria-label="Leave"
               title="Leave room"
+              aria-label="Leave room"
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M22 16.92v.01a16.5 16.5 0 0 0-20 0v-.01" />
-                <path d="M3.5 15.5c2.4-2.2 5.4-3.3 8.5-3.3s6.1 1.1 8.5 3.3l-1.6 2.1c-.4.5-1.1.6-1.7.3l-2.3-1.2c-.5-.3-.8-.8-.8-1.4v-.8a10 10 0 0 0-4.2 0v.8c0 .6-.3 1.1-.8 1.4l-2.3 1.2c-.6.3-1.3.2-1.7-.3L3.5 15.5Z" />
-              </svg>
-              <span>Leave</span>
+              <span className="ctrl-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91" />
+                  <line x1="23" y1="1" x2="1" y2="23" />
+                </svg>
+              </span>
+              <span className="ctrl-label">Leave</span>
             </button>
-          </nav>
+          </div>
         </section>
 
         {videoPanelOpen && (
@@ -2425,15 +2377,12 @@ function App() {
             <div className="panel-heading">
               <div>
                 <h3>People</h3>
-                <span>
-                  {participants.length} {participants.length === 1 ? 'participant' : 'participants'}
-                </span>
+                <span>{participants.length} participants</span>
               </div>
 
               <button
                 className="close-panel"
                 onClick={() => setVideoPanelOpen(false)}
-                aria-label="Close people panel"
               >
                 ×
               </button>
@@ -2442,8 +2391,8 @@ function App() {
             <div className="participant-video-list">
               {participants.map(participant => {
                 const isMe = participant.socketId === socket.id
-                const isMicActive = Boolean(participant.micOn || (isMe && micOn))
-                const isCamActive = Boolean(participant.camOn || (isMe && camOn))
+                const pMicOn = Boolean(participant.micOn || (isMe && micOn))
+                const pCamOn = Boolean(participant.camOn || (isMe && camOn))
 
                 const stream = isMe
                   ? localStream
@@ -2488,16 +2437,16 @@ function App() {
 
                       <div className="participant-badges">
                         <span
-                          className={isMicActive ? 'badge-active' : 'badge-muted'}
-                          title={isMicActive ? 'Microphone on' : 'Muted'}
+                          className={`badge ${pMicOn ? 'badge-active' : 'badge-muted'}`}
+                          title={pMicOn ? 'Mic on' : 'Mic muted'}
                         >
-                          <MicIcon muted={!isMicActive} />
+                          <MicIcon size={12} />
                         </span>
                         <span
-                          className={isCamActive ? 'badge-active' : 'badge-muted'}
-                          title={isCamActive ? 'Camera on' : 'Camera off'}
+                          className={`badge ${pCamOn ? 'badge-active' : 'badge-muted'}`}
+                          title={pCamOn ? 'Camera on' : 'Camera off'}
                         >
-                          <CameraIcon muted={!isCamActive} />
+                          <CameraIcon size={12} />
                         </span>
                       </div>
                     </div>
@@ -2584,7 +2533,6 @@ function App() {
               <button
                 className="close-panel"
                 onClick={() => setChatPanelOpen(false)}
-                aria-label="Close chat panel"
               >
                 ×
               </button>
