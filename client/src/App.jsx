@@ -7,6 +7,13 @@ const rtcConfig = {
   iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
 }
 
+const DEFAULT_ROOM_FEATURES = {
+  videoChat: true,
+  textChat: true,
+  scribble: false,
+  reactions: true
+}
+
 const EMOJIS = ['❤️', '😂', '🔥', '👏', '😮', '😭', '😍', '🎉']
 
 const CAT_DESIGNS = {
@@ -108,6 +115,45 @@ const CAT_OVERLAY_STYLES = `
 }
 `
 
+/* -------------------- CONTROL ICONS -------------------- */
+
+function MicIcon({ muted = false }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+      <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+      <line x1="12" y1="19" x2="12" y2="22" />
+      <line x1="3" y1="3" x2="21" y2="21" className="slash" style={muted ? { opacity: 1 } : undefined} />
+    </svg>
+  )
+}
+
+function CameraIcon({ muted = false }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="2" y="6" width="14" height="12" rx="2.5" />
+      <path d="M22 8.5l-6 3.5 6 3.5V8.5Z" />
+      <line x1="2" y1="3" x2="22" y2="21" className="slash" style={muted ? { opacity: 1 } : undefined} />
+    </svg>
+  )
+}
+
 /* -------------------- MEWVIE LOGO -------------------- */
 
 function MewvieLogo({ small = false }) {
@@ -180,12 +226,7 @@ function App() {
   const [isHost, setIsHost] = useState(false)
   const [participants, setParticipants] = useState([])
 
-  const [roomFeatures, setRoomFeatures] = useState({
-    videoChat: true,
-    textChat: true,
-    scribble: true,
-    reactions: true
-  })
+  const [roomFeatures, setRoomFeatures] = useState({ ...DEFAULT_ROOM_FEATURES })
 
   const [error, setError] = useState('')
   const [notification, setNotification] = useState('')
@@ -319,6 +360,11 @@ function App() {
     toolbarTimerRef.current = setTimeout(() => {
       setToolbarVisible(false)
     }, 3500)
+  }
+
+  const pinToolbar = () => {
+    setToolbarVisible(true)
+    clearTimeout(toolbarTimerRef.current)
   }
 
   useEffect(() => {
@@ -562,6 +608,7 @@ function App() {
       setFloatingMessages([])
       setFloatingReactions([])
       setScribbleHistory([])
+      setRoomFeatures({ ...DEFAULT_ROOM_FEATURES })
       setCatVisible(false)
       setMovieProgress(0)
 
@@ -1342,6 +1389,7 @@ function App() {
     setFloatingMessages([])
     setFloatingReactions([])
     setScribbleHistory([])
+    setRoomFeatures({ ...DEFAULT_ROOM_FEATURES })
     setIsHost(false)
     setError('')
     setChatPanelOpen(false)
@@ -1404,6 +1452,15 @@ function App() {
 
   const canDraw =
     isHost || currentParticipant?.permissions?.scribble !== false
+
+  const streamReady = isHost ? movieReady : guestStreamReady
+  const streamStatusText = isHost
+    ? movieReady
+      ? 'Movie stream is ready'
+      : 'Select a movie to start'
+    : guestStreamReady
+      ? 'Connected to host stream'
+      : 'Connecting to movie'
 
   if (!currentRoom) {
     return (
@@ -1552,7 +1609,7 @@ function App() {
             <div>
               <h2>{movieName || 'Movie night'}</h2>
               <p>
-                {participants.length} people sharing this moment
+                {participants.length} {participants.length === 1 ? 'person' : 'people'} sharing this moment
               </p>
             </div>
 
@@ -1700,77 +1757,131 @@ function App() {
             )}
           </div>
 
-          <div className="movie-footer">
-            <span>
-              {isHost
-                ? movieReady
-                  ? '● Movie stream is ready'
-                  : 'Select a movie to start'
-                : guestStreamReady
-                  ? '● Connected to host stream'
-                  : 'Connecting to movie'}
-            </span>
+          {/* Classy Status Row */}
+          <div className="movie-footer status-row">
+            <div className={`status-pill ${streamReady ? 'is-ready' : ''}`}>
+              <span className="status-dot" />
+              <span>{streamStatusText}</span>
+            </div>
 
-            <label className="floating-setting">
+            <label className="checkbox-pill" title="Toggle floating messages">
+              <span className="checkbox-pill-label">Floating messages</span>
               <input
                 type="checkbox"
                 checked={showFloatingMessages}
-                onChange={e =>
-                  setShowFloatingMessages(e.target.checked)
-                }
+                onChange={e => setShowFloatingMessages(e.target.checked)}
               />
-              Floating messages
+              <span className="check-box" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none">
+                  <path
+                    d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                    stroke="#181412"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
             </label>
           </div>
 
-          <div
-            className={`meeting-toolbar ${
+          {/* Classy Main Control Dock */}
+          <nav
+            className={`meeting-toolbar control-dock ${
               toolbarVisible ? 'visible' : 'hidden'
             }`}
+            aria-label="Call controls"
+            onMouseEnter={pinToolbar}
+            onMouseLeave={showToolbar}
           >
             <button
-              className={micOn ? 'tool-button active' : 'tool-button'}
+              className={`ctrl-btn ${!micOn ? 'is-muted' : 'is-active'}`}
               onClick={() => toggleMedia('mic')}
-              title="Microphone"
+              aria-label="Toggle microphone"
+              aria-pressed={micOn}
+              title={micOn ? 'Mute microphone' : 'Unmute microphone'}
             >
-              {micOn ? '🎙️' : '🔇'}
+              <MicIcon muted={!micOn} />
               <span>Mic</span>
             </button>
 
             <button
-              className={camOn ? 'tool-button active' : 'tool-button'}
+              className={`ctrl-btn ${!camOn ? 'is-muted' : 'is-active'}`}
               onClick={() => toggleMedia('cam')}
-              title="Camera"
+              aria-label="Toggle camera"
+              aria-pressed={camOn}
+              title={camOn ? 'Turn camera off' : 'Turn camera on'}
             >
-              {camOn ? '📹' : '🚫'}
+              <CameraIcon muted={!camOn} />
               <span>Camera</span>
             </button>
 
             <button
-              className="tool-button"
-              onClick={() =>
-                setVideoPanelOpen(previous => !previous)
-              }
+              className={`ctrl-btn ${videoPanelOpen ? 'is-active' : ''}`}
+              onClick={() => setVideoPanelOpen(previous => !previous)}
+              aria-label="People"
+              aria-pressed={videoPanelOpen}
               title="Participants"
             >
-              👥
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="3.5" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a3.5 3.5 0 0 1 0 6.75" />
+              </svg>
               <span>People</span>
             </button>
 
             <button
-              className="tool-button"
-              onClick={() =>
-                setChatPanelOpen(previous => !previous)
-              }
+              className={`ctrl-btn ${chatPanelOpen ? 'is-active' : ''}`}
+              onClick={() => setChatPanelOpen(previous => !previous)}
+              aria-label="Chat"
+              aria-pressed={chatPanelOpen}
               title="Chat"
             >
-              💬
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+              </svg>
               <span>Chat</span>
             </button>
 
             <div className="reaction-toolbar">
-              <button className="tool-button" title="Reactions">
-                😊
+              <button
+                className="ctrl-btn"
+                aria-label="React"
+                title="Reactions"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2" />
+                  <circle cx="9.2" cy="10" r="0.8" fill="currentColor" stroke="none" />
+                  <circle cx="14.8" cy="10" r="0.8" fill="currentColor" stroke="none" />
+                  <path d="M19 2v4M17 4h4" strokeWidth="1.5" />
+                </svg>
                 <span>React</span>
               </button>
 
@@ -1783,6 +1894,7 @@ function App() {
                       !reactionsFeatureEnabled ||
                       currentParticipant?.permissions?.reactions === false
                     }
+                    aria-label={`Send ${emoji} reaction`}
                   >
                     {emoji}
                   </button>
@@ -1791,36 +1903,74 @@ function App() {
             </div>
 
             <button
-              className="tool-button"
-              onClick={() =>
-                setShowFloatingMessages(previous => !previous)
-              }
+              className={`ctrl-btn ${showFloatingMessages ? 'is-gold' : ''}`}
+              onClick={() => setShowFloatingMessages(previous => !previous)}
+              aria-label="Messages"
+              aria-pressed={showFloatingMessages}
               title="Toggle floating messages"
             >
-              ✨
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z" />
+                <path d="M19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z" />
+                <path d="M6 16l.6 1.4L8 18l-1.4.6L6 20l-.6-1.4L4 18l1.4-.6L6 16Z" />
+              </svg>
               <span>Messages</span>
             </button>
 
             <button
-              className="tool-button"
-              onClick={() =>
-                setVideoPanelOpen(previous => !previous)
-              }
+              className={`ctrl-btn ${videoPanelOpen ? 'is-active' : ''}`}
+              onClick={() => setVideoPanelOpen(previous => !previous)}
+              aria-label="Video panel"
+              aria-pressed={videoPanelOpen}
               title="Toggle video panel"
             >
-              ▣
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                <rect x="5.5" y="7.5" width="5.5" height="4" rx="1" fill="currentColor" stroke="none" />
+                <rect x="13" y="12.5" width="5.5" height="4" rx="1" fill="currentColor" stroke="none" />
+              </svg>
               <span>Video panel</span>
             </button>
 
+            <span className="dock-divider" aria-hidden="true" />
+
             <button
-              className="tool-button end-call"
+              className="ctrl-btn leave-btn"
               onClick={handleLeaveRoom}
+              aria-label="Leave"
               title="Leave room"
             >
-              ☎
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M22 16.92v.01a16.5 16.5 0 0 0-20 0v-.01" />
+                <path d="M3.5 15.5c2.4-2.2 5.4-3.3 8.5-3.3s6.1 1.1 8.5 3.3l-1.6 2.1c-.4.5-1.1.6-1.7.3l-2.3-1.2c-.5-.3-.8-.8-.8-1.4v-.8a10 10 0 0 0-4.2 0v.8c0 .6-.3 1.1-.8 1.4l-2.3 1.2c-.6.3-1.3.2-1.7-.3L3.5 15.5Z" />
+              </svg>
               <span>Leave</span>
             </button>
-          </div>
+          </nav>
         </section>
 
         {videoPanelOpen && (
@@ -1828,12 +1978,15 @@ function App() {
             <div className="panel-heading">
               <div>
                 <h3>People</h3>
-                <span>{participants.length} participants</span>
+                <span>
+                  {participants.length} {participants.length === 1 ? 'participant' : 'participants'}
+                </span>
               </div>
 
               <button
                 className="close-panel"
                 onClick={() => setVideoPanelOpen(false)}
+                aria-label="Close people panel"
               >
                 ×
               </button>
@@ -1842,6 +1995,8 @@ function App() {
             <div className="participant-video-list">
               {participants.map(participant => {
                 const isMe = participant.socketId === socket.id
+                const isMicActive = Boolean(participant.micOn || (isMe && micOn))
+                const isCamActive = Boolean(participant.camOn || (isMe && camOn))
 
                 const stream = isMe
                   ? localStream
@@ -1884,13 +2039,19 @@ function App() {
                         {isMe ? ' (You)' : ''}
                       </div>
 
-                      <div className="media-indicators">
-                        {participant.micOn || (isMe && micOn)
-                          ? '🎙'
-                          : '🔇'}{' '}
-                        {participant.camOn || (isMe && camOn)
-                          ? '📹'
-                          : '🚫'}
+                      <div className="participant-badges">
+                        <span
+                          className={isMicActive ? 'badge-active' : 'badge-muted'}
+                          title={isMicActive ? 'Microphone on' : 'Muted'}
+                        >
+                          <MicIcon muted={!isMicActive} />
+                        </span>
+                        <span
+                          className={isCamActive ? 'badge-active' : 'badge-muted'}
+                          title={isCamActive ? 'Camera on' : 'Camera off'}
+                        >
+                          <CameraIcon muted={!isCamActive} />
+                        </span>
                       </div>
                     </div>
 
@@ -1976,6 +2137,7 @@ function App() {
               <button
                 className="close-panel"
                 onClick={() => setChatPanelOpen(false)}
+                aria-label="Close chat panel"
               >
                 ×
               </button>

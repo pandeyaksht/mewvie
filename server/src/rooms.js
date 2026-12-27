@@ -3,7 +3,7 @@ const rooms = new Map()
 const DEFAULT_FEATURES = {
   videoChat: true,
   textChat: true,
-  scribble: true,
+  scribble: false,
   reactions: true
 }
 
@@ -44,8 +44,18 @@ function createRoom(socketId, name, features = {}) {
     }],
 
     features: {
-      ...DEFAULT_FEATURES,
-      ...features
+      videoChat: features?.videoChat !== undefined
+        ? Boolean(features.videoChat)
+        : DEFAULT_FEATURES.videoChat,
+      textChat: features?.textChat !== undefined
+        ? Boolean(features.textChat)
+        : DEFAULT_FEATURES.textChat,
+      scribble: features?.scribble !== undefined
+        ? Boolean(features.scribble)
+        : DEFAULT_FEATURES.scribble,
+      reactions: features?.reactions !== undefined
+        ? Boolean(features.reactions)
+        : DEFAULT_FEATURES.reactions
     },
 
     reactionsEnabled: true,
@@ -54,7 +64,9 @@ function createRoom(socketId, name, features = {}) {
 
     playbackState: {
       currentTime: 0,
+      duration: 0,
       paused: true,
+      ended: false,
       playbackRate: 1,
       updatedAt: Date.now()
     }

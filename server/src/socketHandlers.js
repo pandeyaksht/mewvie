@@ -1,4 +1,3 @@
-
 const {
   rooms,
   createRoom,
@@ -25,7 +24,7 @@ function registerSocketHandlers(io) {
     return Boolean(
       room &&
       participant &&
-      room.features[feature] !== false &&
+      room.features[feature] === true &&
       participant.permissions?.[feature] !== false
     )
   }
@@ -211,6 +210,7 @@ function registerSocketHandlers(io) {
       if (!playbackState) return
 
       const currentTime = Number(playbackState.currentTime)
+      const duration = Number(playbackState.duration)
       const playbackRate = Number(playbackState.playbackRate ?? 1)
 
       if (!Number.isFinite(currentTime) || currentTime < 0) return
@@ -219,7 +219,9 @@ function registerSocketHandlers(io) {
 
       room.playbackState = {
         currentTime,
+        duration: Number.isFinite(duration) && duration > 0 ? duration : 0,
         paused: Boolean(playbackState.paused),
+        ended: Boolean(playbackState.ended),
         playbackRate,
         updatedAt: Date.now()
       }
